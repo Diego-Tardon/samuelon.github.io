@@ -1,0 +1,324 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: url('assets/fondo.jpg') no-repeat center center fixed;
+    background-size: cover;
+    color: #ffffff;
+    height: 100vh; /* Cambiado de min-height a height fijo */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    line-height: 1.6;
+    position: relative;
+    overflow: hidden; /* ¡ESTA ES LA CLAVE! Elimina cualquier scroll */
+}
+
+/* Overlay más sutil para mayor transparencia */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 0;
+}
+
+.container {
+    max-width: 500px;
+    width: 90%; /* Cambiado a 90% para mejor responsive */
+    max-height: 90vh; /* Evita que el contenido se salga de la pantalla */
+    overflow-y: auto; /* Permite scroll DENTRO del card si es necesario */
+    background: rgba(18, 22, 33, 0.65);
+    backdrop-filter: blur(8px);
+    border-radius: 30px;
+    padding: 40px 30px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
+    border: 1px solid rgba(0, 255, 200, 0.2);
+    transition: transform 0.3s ease;
+    position: relative;
+    z-index: 1;
+    
+    /* Para ocultar la barra de scroll pero mantener funcionalidad */
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE/Edge */
+}
+
+/* Ocultar scrollbar en Chrome/Safari */
+.container::-webkit-scrollbar {
+    display: none;
+}
+
+.container:hover {
+    transform: translateY(-5px);
+}
+
+/* Profile wrapper */
+.profile-wrapper {
+    position: relative;
+    width: 140px;
+    height: 140px;
+    margin: 0 auto 25px;
+}
+
+.profile-img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #00ffcc;
+    box-shadow: 0 0 30px rgba(0, 255, 200, 0.3);
+    transition: all 0.3s ease;
+    animation: borderGlow 3s infinite;
+}
+
+.profile-img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 40px rgba(0, 255, 200, 0.5);
+}
+
+.status-indicator {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    width: 16px;
+    height: 16px;
+    background: #53fc18;
+    border-radius: 50%;
+    border: 3px solid #1a1f2e;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(83, 252, 24, 0.7); }
+    70% { box-shadow: 0 0 0 10px rgba(83, 252, 24, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(83, 252, 24, 0); }
+}
+
+@keyframes borderGlow {
+    0%, 100% { border-color: #00ffcc; }
+    50% { border-color: #00b8ff; }
+}
+
+/* Texto con gradiente */
+.gradient-text {
+    font-size: 2.5rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #ffffff, #00ffcc);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 10px;
+    letter-spacing: -0.5px;
+    text-align: center;
+}
+
+.bio {
+    color: #e0e0e0;
+    margin-bottom: 30px;
+    font-size: 1.1rem;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    text-align: center;
+}
+
+.bio i {
+    color: #00ffcc;
+    margin: 0 5px;
+}
+
+/* Stats Cards */
+.stats {
+    display: flex;
+    justify-content: space-around;
+    margin: 30px 0;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(5px);
+}
+
+.stat-item {
+    text-align: center;
+}
+
+.stat-number {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #00ffcc;
+    line-height: 1.2;
+    text-shadow: 0 0 10px rgba(0, 255, 200, 0.3);
+}
+
+.stat-label {
+    font-size: 0.8rem;
+    color: #cccccc;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Botones mejorados */
+.links {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 30px 0;
+}
+
+.btn {
+    text-decoration: none;
+    padding: 16px 25px;
+    border-radius: 15px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    position: relative;
+    overflow: hidden;
+    border: none;
+    cursor: pointer;
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    backdrop-filter: blur(5px);
+}
+
+.btn i {
+    font-size: 1.3rem;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.1);
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn-badge {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 4px 8px;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    margin-left: 5px;
+    animation: badgePulse 1.5s infinite;
+}
+
+@keyframes badgePulse {
+    0%, 100% { opacity: 0.8; }
+    50% { opacity: 1; background: rgba(255, 255, 255, 0.3); }
+}
+
+/* Colores específicos de botones */
+.kick {
+    background: linear-gradient(135deg, #53fc18, #3ecf0f);
+    color: black;
+}
+
+.kick i {
+    color: black;
+}
+
+.youtube {
+    background: linear-gradient(135deg, #ff0000, #cc0000);
+}
+
+.instagram {
+    background: linear-gradient(135deg, #e1306c, #c13584, #833ab4);
+    background-size: 200% 200%;
+}
+
+.tiktok {
+    background: linear-gradient(135deg, #000000, #1a1a1a);
+    border: 1px solid #00ffcc;
+}
+
+.x {
+    background: linear-gradient(135deg, #000000, #333333);
+    border: 1px solid #ffffff;
+}
+
+/* Footer mejorado */
+footer {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    font-size: 0.9rem;
+    color: #cccccc;
+    text-align: center;
+}
+
+.social-mini {
+    margin-top: 15px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.social-mini a {
+    color: #cccccc;
+    font-size: 1.3rem;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.social-mini a:hover {
+    color: #00ffcc;
+    transform: translateY(-3px);
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+    .container {
+        padding: 25px 20px;
+        width: 95%; /* Un poco más ancho en móviles */
+    }
+    
+    .gradient-text {
+        font-size: 2rem;
+    }
+    
+    .stats {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .btn {
+        padding: 14px 20px;
+        font-size: 1rem;
+    }
+}
+
+/* Para pantallas muy pequeñas en altura */
+@media (max-height: 700px) {
+    .container {
+        padding: 20px 25px;
+    }
+    
+    .profile-wrapper {
+        width: 100px;
+        height: 100px;
+        margin-bottom: 15px;
+    }
+    
+    .stats {
+        margin: 15px 0;
+        padding: 10px;
+    }
+    
+    .btn {
+        padding: 12px 20px;
+    }
+}
