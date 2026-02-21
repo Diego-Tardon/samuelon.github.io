@@ -1,24 +1,42 @@
+
+:root {
+    --base: #1e1e2e;
+    --mantle: #181825;
+    --texto: #cdd6f4;
+    --subtexto: #a6adc8;
+    --verde: #a6e3a1;        
+    --verde-claro: #b8f2b3;  
+    --surface: #313244;
+}
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-body {
-    font-family: 'Inter', sans-serif;
-    background: url('assets/fondo.jpg') no-repeat center center fixed;
-    background-size: cover;
-    color: #ffffff;
-    height: 100vh; /* Cambiado de min-height a height fijo */
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    line-height: 1.6;
-    position: relative;
-    overflow: hidden; /* ¡ESTA ES LA CLAVE! Elimina cualquier scroll */
+html, body {
+    height: 100%;
 }
 
-/* Overlay más sutil para mayor transparencia */
+body {
+    color: var(--texto);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.5;
+    padding: 2rem 1rem;
+    
+    background-image: url('assets/fondo.jpg ');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    position: relative;
+}
+
 body::before {
     content: '';
     position: fixed;
@@ -26,299 +44,325 @@ body::before {
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(0, 0, 0, 0.4);
+    background-color: rgba(30, 30, 46, 0.6);
     z-index: 0;
 }
 
 .container {
-    max-width: 500px;
-    width: 90%; /* Cambiado a 90% para mejor responsive */
-    max-height: 90vh; /* Evita que el contenido se salga de la pantalla */
-    overflow-y: auto; /* Permite scroll DENTRO del card si es necesario */
-    background: rgba(18, 22, 33, 0.65);
-    backdrop-filter: blur(8px);
-    border-radius: 30px;
-    padding: 40px 30px;
-    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
-    border: 1px solid rgba(0, 255, 200, 0.2);
-    transition: transform 0.3s ease;
+    max-width: 550px;
+    width: 100%;
+    margin: 0 auto;
     position: relative;
     z-index: 1;
-    
-    /* Para ocultar la barra de scroll pero mantener funcionalidad */
-    scrollbar-width: none; /* Firefox */
-    -ms-overflow-style: none; /* IE/Edge */
 }
 
-/* Ocultar scrollbar en Chrome/Safari */
-.container::-webkit-scrollbar {
-    display: none;
+.main-card {
+    background-color: rgba(24, 24, 37, 0.4);
+    border-radius: 32px;
+    padding: 2.5rem 2rem;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(166, 227, 161, 0.2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    width: 100%;
+    animation: fadeIn 0.5s ease-out;
 }
 
-.container:hover {
-    transform: translateY(-5px);
+.profile {
+    text-align: center;
+    margin-bottom: 2rem;
+    width: 100%;
 }
 
-/* Profile wrapper */
-.profile-wrapper {
-    position: relative;
-    width: 140px;
-    height: 140px;
-    margin: 0 auto 25px;
+.profile-image {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 1rem;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid var(--verde);
+    box-shadow: 0 0 20px rgba(166, 227, 161, 0.2);
 }
 
-.profile-img {
+.profile-image img {
     width: 100%;
     height: 100%;
-    border-radius: 50%;
     object-fit: cover;
-    border: 4px solid #00ffcc;
-    box-shadow: 0 0 30px rgba(0, 255, 200, 0.3);
-    transition: all 0.3s ease;
-    animation: borderGlow 3s infinite;
 }
 
-.profile-img:hover {
-    transform: scale(1.05);
-    box-shadow: 0 0 40px rgba(0, 255, 200, 0.5);
-}
-
-.status-indicator {
-    position: absolute;
-    bottom: 10px;
-    right: 10px;
-    width: 16px;
-    height: 16px;
-    background: #53fc18;
-    border-radius: 50%;
-    border: 3px solid #1a1f2e;
-    animation: pulse 2s infinite;
-}
-
-@keyframes pulse {
-    0% { box-shadow: 0 0 0 0 rgba(83, 252, 24, 0.7); }
-    70% { box-shadow: 0 0 0 10px rgba(83, 252, 24, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(83, 252, 24, 0); }
-}
-
-@keyframes borderGlow {
-    0%, 100% { border-color: #00ffcc; }
-    50% { border-color: #00b8ff; }
-}
-
-/* Texto con gradiente */
-.gradient-text {
-    font-size: 2.5rem;
+.profile-name {
+    font-size: 2rem;
     font-weight: 700;
-    background: linear-gradient(135deg, #ffffff, #00ffcc);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    margin-bottom: 10px;
-    letter-spacing: -0.5px;
-    text-align: center;
-}
-
-.bio {
-    color: #e0e0e0;
-    margin-bottom: 30px;
-    font-size: 1.1rem;
-    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
-    text-align: center;
-}
-
-.bio i {
-    color: #00ffcc;
-    margin: 0 5px;
-}
-
-/* Stats Cards */
-.stats {
-    display: flex;
-    justify-content: space-around;
-    margin: 30px 0;
-    padding: 15px;
-    background: rgba(255, 255, 255, 0.08);
-    border-radius: 20px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(5px);
-}
-
-.stat-item {
-    text-align: center;
-}
-
-.stat-number {
-    display: block;
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: #00ffcc;
-    line-height: 1.2;
-    text-shadow: 0 0 10px rgba(0, 255, 200, 0.3);
-}
-
-.stat-label {
-    font-size: 0.8rem;
-    color: #cccccc;
-    text-transform: uppercase;
+    margin-bottom: 0.2rem;
     letter-spacing: 1px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
 }
 
-/* Botones mejorados */
+.verde {
+    color: var(--verde);
+}
+
+.profile-bio {
+    color: var(--subtexto);
+    font-size: 0.95rem;
+    margin-top: 0.2rem;
+    text-shadow: 0 1px 5px rgba(0, 0, 0, 0.3);
+}
+
 .links {
     display: flex;
     flex-direction: column;
-    gap: 12px;
-    margin: 30px 0;
+    gap: 0.8rem;
+    width: 100%;
+    max-width: 450px;
+    margin: 0 auto 2rem;
 }
 
-.btn {
-    text-decoration: none;
-    padding: 16px 25px;
-    border-radius: 15px;
-    font-weight: 600;
-    font-size: 1.1rem;
-    transition: all 0.3s ease;
+.link-card {
+    background-color: rgba(30, 30, 46, 0.5);
+    border: 1px solid rgba(166, 227, 161, 0.15);
+    border-radius: 14px;
+    padding: 0.9rem 1.2rem;
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 10px;
-    position: relative;
-    overflow: hidden;
-    border: none;
-    cursor: pointer;
-    color: white;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    backdrop-filter: blur(5px);
+    justify-content: flex-start;
+    text-decoration: none;
+    color: var(--texto);
+    transition: all 0.3s ease;
+    width: 100%;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
 }
 
-.btn i {
-    font-size: 1.3rem;
+.link-card:hover {
+    border-color: var(--verde);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    background-color: rgba(49, 50, 68, 0.6);
 }
 
-.btn:hover {
-    transform: translateY(-3px);
-    filter: brightness(1.1);
-    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
-}
-
-.btn:active {
-    transform: translateY(0);
-}
-
-.btn-badge {
-    background: rgba(255, 255, 255, 0.2);
-    padding: 4px 8px;
-    border-radius: 20px;
-    font-size: 0.7rem;
-    margin-left: 5px;
-    animation: badgePulse 1.5s infinite;
-}
-
-@keyframes badgePulse {
-    0%, 100% { opacity: 0.8; }
-    50% { opacity: 1; background: rgba(255, 255, 255, 0.3); }
-}
-
-/* Colores específicos de botones */
-.kick {
-    background: linear-gradient(135deg, #53fc18, #3ecf0f);
-    color: black;
-}
-
-.kick i {
-    color: black;
-}
-
-.youtube {
-    background: linear-gradient(135deg, #ff0000, #cc0000);
-}
-
-.instagram {
-    background: linear-gradient(135deg, #e1306c, #c13584, #833ab4);
-    background-size: 200% 200%;
-}
-
-.tiktok {
-    background: linear-gradient(135deg, #000000, #1a1a1a);
-    border: 1px solid #00ffcc;
-}
-
-.x {
-    background: linear-gradient(135deg, #000000, #333333);
-    border: 1px solid #ffffff;
-}
-
-/* Footer mejorado */
-footer {
-    margin-top: 30px;
-    padding-top: 20px;
-    border-top: 1px solid rgba(255, 255, 255, 0.2);
-    font-size: 0.9rem;
-    color: #cccccc;
+.link-icon {
+    font-size: 1.5rem;
+    width: 2.2rem;
+    color: var(--verde);
+    transition: color 0.3s ease;
     text-align: center;
+    display: inline-block;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
 }
 
-.social-mini {
-    margin-top: 15px;
+.link-card:hover .link-icon {
+    color: var(--verde-claro);
+}
+
+.link-text {
+    font-size: 1rem;
+    font-weight: 500;
+    margin-left: 0.5rem;
+    text-align: left;
+    flex: 1;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.secondary-icons {
     display: flex;
     justify-content: center;
-    gap: 20px;
+    gap: 3.5rem;
+    margin-bottom: 2rem;
+    width: 100%;
 }
 
-.social-mini a {
-    color: #cccccc;
-    font-size: 1.3rem;
+.secondary-icon {
+    color: var(--subtexto);
+    font-size: 1.5rem;
     transition: all 0.3s ease;
+    opacity: 0.8;
     text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+    min-width: 65px;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
 }
 
-.social-mini a:hover {
-    color: #00ffcc;
+.secondary-icon:hover {
+    color: var(--verde);
     transform: translateY(-3px);
+    opacity: 1;
 }
 
-/* Responsive Design */
+.icon-label {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 500;
+}
+
+.footer {
+    text-align: center;
+    color: var(--subtexto);
+    font-size: 0.85rem;
+    opacity: 0.6;
+    width: 100%;
+    border-top: 1px solid rgba(166, 227, 161, 0.15);
+    padding-top: 1.5rem;
+}
+
+/* ===== MÓVIL - Card perfectamente centrado ===== */
+@media (max-width: 768px) {
+    html, body {
+        overflow: hidden;
+        height: 100%;
+    }
+    
+    body {
+        padding: 0;
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .container {
+        height: auto;
+        max-height: 98vh;
+        margin: 0;
+        padding: 0 0.8rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .main-card {
+        padding: 1.5rem 1.2rem;
+        border-radius: 28px;
+        overflow-y: auto;
+        max-height: 96vh;
+        margin: 0;
+    }
+    
+    .main-card::-webkit-scrollbar {
+        width: 3px;
+    }
+    
+    .main-card::-webkit-scrollbar-track {
+        background: transparent;
+    }
+    
+    .main-card::-webkit-scrollbar-thumb {
+        background: var(--verde);
+        border-radius: 3px;
+    }
+    
+    .profile {
+        margin-bottom: 1.2rem;
+    }
+    
+    .profile-image {
+        width: 85px;
+        height: 85px;
+        margin-bottom: 0.6rem;
+    }
+    
+    .profile-name {
+        font-size: 1.8rem;
+        margin-bottom: 0.1rem;
+    }
+    
+    .profile-bio {
+        font-size: 0.85rem;
+    }
+    
+    .links {
+        gap: 0.6rem;
+        margin-bottom: 1.2rem;
+    }
+    
+    .link-card {
+        padding: 0.8rem 1rem;
+    }
+    
+    .link-icon {
+        font-size: 1.4rem;
+        width: 2rem;
+    }
+    
+    .link-text {
+        font-size: 0.9rem;
+    }
+    
+    .secondary-icons {
+        gap: 2.8rem;
+        margin-bottom: 1.2rem;
+    }
+    
+    .secondary-icon {
+        font-size: 1.4rem;
+        min-width: 60px;
+    }
+    
+    .footer {
+        padding-top: 1rem;
+    }
+}
+
 @media (max-width: 480px) {
-    .container {
-        padding: 25px 20px;
-        width: 95%; /* Un poco más ancho en móviles */
+    .main-card {
+        padding: 1.2rem 1rem;
     }
     
-    .gradient-text {
-        font-size: 2rem;
+    .profile-image {
+        width: 75px;
+        height: 75px;
     }
     
-    .stats {
-        flex-direction: column;
-        gap: 15px;
+    .profile-name {
+        font-size: 1.6rem;
     }
     
-    .btn {
-        padding: 14px 20px;
-        font-size: 1rem;
+    .profile-bio {
+        font-size: 0.8rem;
+    }
+    
+    .link-card {
+        padding: 0.7rem 0.9rem;
+    }
+    
+    .link-icon {
+        font-size: 1.3rem;
+        width: 1.8rem;
+    }
+    
+    .link-text {
+        font-size: 0.85rem;
+    }
+    
+    .secondary-icons {
+        gap: 2.2rem;
+    }
+    
+    .secondary-icon {
+        font-size: 1.3rem;
+        min-width: 55px;
+    }
+    
+    .icon-label {
+        font-size: 0.6rem;
     }
 }
 
-/* Para pantallas muy pequeñas en altura */
-@media (max-height: 700px) {
-    .container {
-        padding: 20px 25px;
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
     }
-    
-    .profile-wrapper {
-        width: 100px;
-        height: 100px;
-        margin-bottom: 15px;
-    }
-    
-    .stats {
-        margin: 15px 0;
-        padding: 10px;
-    }
-    
-    .btn {
-        padding: 12px 20px;
+    to {
+        opacity: 1;
+        transform: translateY(0);
     }
 }
